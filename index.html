@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FM GATES - Concours Annuel</title>
+    <style>
+        /* Couleurs et Police */
+        :root {
+            --color-primary: #1a73e8; /* Bleu */
+            --color-secondary: #EBCB00; /* Jaune Gates */
+            --color-background: #f4f7f9;
+            --color-text: #333;
+        }
+
+        /* Styles de Base */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            
+            color: var(--color-text); 
+            overflow: hidden; 
+            
+            /* NOUVEAUX STYLES POUR L'IMAGE D'ARRIÈRE-PLAN */
+            background-image: url('background-famille.JPN'); /* Chemin de votre image */
+            background-size: cover; /* L'image couvre tout l'arrière-plan */
+            background-position: center center; /* Centre l'image */
+            background-repeat: no-repeat; /* Ne répète pas l'image */
+            background-attachment: fixed; /* L'image reste fixe lors du défilement */
+            filter: brightness(80%); /* Assombrit légèrement l'image */
+        }
+
+        /* Gardez le style existant pour le .container pour qu'il soit bien lisible */
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Un fond blanc semi-transparent */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative; 
+            z-index: 1; 
+            color: var(--color-text); 
+        }
+        /* Assurez-vous que tous les textes sont lisibles */
+        h1, h2, h3, p, .motto {
+             color: var(--color-text) !important; 
+        }
+
+        /* Pour vous assurer que le sélecteur de langue est aussi visible */
+        #language-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10; 
+            color: black; 
+        }
+
+        }
+
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            overflow: hidden; /* Important pour l'animation d'entrée */
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            opacity: 0; /* Caché initialement */
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .container.loaded { /* Class ajoutée par JS après l'animation */
+            opacity: 1;
+            transform: translateY(0);
+        }
+        h1 {
+            color: var(--color-primary);
+            border-bottom: 3px solid var(--color-secondary);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        .motto {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Styles des Boutons */
+        .btn {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background-color: #d1b500;
+            transform: translateY(-2px);
+        }
+        .btn-claim {
+            background-color: #4CAF50;
+            color: white;
+            display: none; /* Caché par défaut */
+            margin-top: 30px;
+        }
+        .btn-claim:hover {
+            background-color: #45a049;
+        }
+
+        /* Section Cadeau et Lots */
+        #prize-area {
+            margin-top: 40px;
+            display: none; /* Caché par défaut */
+            animation: fadeIn 1s ease-in-out;
+        }
+        .gift-box {
+            font-size: 80px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: transform 0.3s;
+        }
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Animation d'explosion des lots */
+        .prize-image {
+            width: 100%;
+            max-width: 150px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: popIn 0.8s forwards; /* Animation appliquée par JS */
+        }
+        /* Délais pour les images */
+        .prize-image:nth-child(1) { animation-delay: 0.1s; }
+        .prize-image:nth-child(2) { animation-delay: 0.4s; }
+        .prize-image:nth-child(3) { animation-delay: 0.7s; }
+
+        /* Keyframes CSS (Animations) */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+            80% { opacity: 1; transform: scale(1.05) translateY(-5px); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes boxExplode {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(0); opacity: 0; display: none; }
+        }
+        .exploded {
+            animation: boxExplode 0.5s forwards;
+        }
+    </style>
+</head>
+<body>
+       
+
+
+    <div class="container" id="main-container">
+        <h1>FM GATES FUNDACIÓN</h1>
+        <p class="motto" id="motto-text">"Invertir en el futuro del cambio global."</p>
+
+        <div id="intro-section">
+            <p>
+                Como parte de nuestro programa de sensibilización mundial, nos complace anunciarle que ha sido seleccionado como **Ganador Principal** de nuestro concurso anual.
+            </p>
+            <p style="font-weight: bold; margin-top: 20px;">
+                Haga clic en el botón de abajo para descubrir su premio exclusivo.
+            </p>
+            <button class="btn" onclick="voirGain()">
+                VER MIS GANANCIAS 
+            </button>
+        </div>
+
+        <div id="prize-area">
+            <span class="gift-box" id="gift-icon" onclick="openGift()">🎁</span>
+            
+            <div id="prize-content" style="display: none;">
+                <h3>ENHORABUENA, HA GANADO  :</h3>
+                <div style="display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 20px;">
+    <img src="iphone.jpg" alt="iPhone 17 Pro Max" class="prize-image">
+    <img src="macbook.png" alt="MacBook Pro" class="prize-image">
+    <img src="cheque.jpg" alt="Chèque 190.000 USD" class="prize-image">
+</div>
+
+                </div>
+                
+                <a href="reclamation.html" class="btn btn-claim" id="claim-button">
+                    Reclamar mis ganancias
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Apparition du container au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('main-container').classList.add('loaded');
+        });
+
+        // 2. Fonction pour passer à la zone de gain
+        function voirGain() {
+            document.getElementById('intro-section').style.display = 'none';
+            document.getElementById('prize-area').style.display = 'block';
+        }
+
+        // 3. Fonction pour ouvrir le cadeau (animation)
+        function openGift() {
+            const giftIcon = document.getElementById('gift-icon');
+            const prizeContent = document.getElementById('prize-content');
+            const claimButton = document.getElementById('claim-button');
+            
+            // Animation d'éclatement du cadeau
+            giftIcon.classList.add('exploded');
+            
+            // Affichage des lots après l'éclatement
+            setTimeout(() => {
+                giftIcon.style.display = 'none';
+                prizeContent.style.display = 'block';
+                // Animation d'apparition du bouton de réclamation
+                claimButton.style.display = 'inline-block';
+            }, 500); // 500ms après le début de l'animation d'éclatement
+        }
+    </script>
+
+        
+            
+
+
+</html>

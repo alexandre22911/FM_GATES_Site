@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proceso de reclamación final</title>
+    <style>
+        :root {
+            --color-primary: #1a73e8;
+            --color-secondary: #EBCB00;
+            --color-background: #f4f7f9;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--color-background);
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        h2 {
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+        }
+        .instruction {
+            text-align: left;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        .coupon-box {
+            background-color: #ffe0b2; /* Couleur douce pour le coupon */
+            border: 3px dashed #ff9800;
+            padding: 15px;
+            margin: 30px auto;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .coupon-code {
+            font-size: 2em;
+            font-weight: bold;
+            color: #d84315; /* Couleur vive pour le code */
+            letter-spacing: 3px;
+        }
+
+        /* Bouton WhatsApp */
+        .btn-whatsapp {
+            background-color: #25D366; 
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .btn-whatsapp:hover {
+            background-color: #1FAF54;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Procedimiento de entrega y reclamación final</h2>
+
+        <div class="instruction">
+            <p>
+                **Código de reclamación personal:** Anote el código único que aparece a continuación. Este código garantiza que nuestros socios logísticos le entregarán sin errores los lotes (detallados en la página anterior).
+
+            </p>
+            
+            <div class="coupon-box">
+                Tu código promocional : <br>
+                <span class="coupon-code">XXC0123C</span>
+            </div>
+
+            <p>
+                **Acción requerida:** Ahora debe ponerse en contacto con la dirección de **FedEx Colis** a través del botón de WhatsApp que aparece a continuación. Facilíteles su código de cupón **XXC0123C** para finalizar el envío de sus lotes y confirmar sus datos de contacto.
+
+            </p>
+            <p style="font-weight: bold; color: #1a73e8;">
+                **No pierdas tiempo, este código es válido durante 24 horas..**
+            </p>
+        </div>
+
+        <a href="https://wa.me/22961187968?text=Mon%20code%20coupon%20de%20réclamation%20est%20XXC0123C.%20Veuillez%20m'indiquer%20la%20procédure%20pour%20recevoir%20mes%20gains." target="_blank" class="btn-whatsapp">
+            Contactar con FedEx en WhatsApp
+        </a>
+    </div>
+
+</body>
